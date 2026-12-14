@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m = 2 时 gcd 是单项 2ⁿ−1，只有 n = 1 时这项为 1。n = 0 已被正整数界排除。",
+      "clause": "en-threshold",
+      "conclusion": "取满足整个有限族 gcd 等于 1 的最小 m，所得自然数就是英文假设中的 h(n)。",
+      "definitions": "Finset.Icc 2 m 同时包含两端的所有底数，Finset.gcd 以 a ^ n - 1 为项，对完整有限族取一个公约数。",
+      "dependencies": "取最小元用自然数 sInf，区间端点用 Finset.Icc。原刊第 199 页 Lemma 的有限域根数论证给出端点集合的见证。",
+      "hypotheses": "m ≥ 2 令区间包含底数 2。对 a ≥ 2 和 n ≥ 1，自然数减一与通常整数减一一致。",
+      "nonvacuity": "取 m = n+1。任何共同素因子 r 必须大于 m，否则底数 r 对应的项模 r 等于 −1。再加根 1，得到 n+1 个不同的模 r 根，超过次数 n。",
+      "quantifiers": "正整数指数 n 固定后，在自然数 m 中取最小值。主命题的 1 ≤ N ≤ n 保证每次求 h 都在原定义域。",
+      "scope_and_credit": "该定义来自 Erdős 原刊第 199 页末段及同页 Lemma。原刊到第 200 页下一段才引入按一对幂取阈值的 H。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "素数 2 永远入选，因为 2−1 = 1。n = 1 时最大值是 2，n = 2 时最大值是 3。",
+      "clause": "en-greatest-prime",
+      "conclusion": "IsGreatest 同时给出 p 的候选资格和所有候选 q ≤ p，因此这里的 p 唯一等于英文 A(n)。",
+      "definitions": "候选谓词 q.Prime ∧ q - 1 ∣ n 同时要求素性和前驱整除指数，IsGreatest 又要求最大元本身属于候选集合。",
+      "dependencies": "Mathlib 的 IsGreatest 由集合成员资格和最大性组成。自然数正因子上界使这一用法对应有限集合最大值。",
+      "hypotheses": "若 q 为素数，则 q ≥ 2，q−1 为正整数。对 n ≥ 1，正因子 q−1 ≤ n，候选全在区间 2 到 n+1。",
+      "nonvacuity": "集合有候选 2 又有上界 n+1，所以每个正整数 n 存在唯一最大元，全称 p 的条件必有实例。",
+      "quantifiers": "对每个已进入正整数尾部的 n，再量化自然数 p。IsGreatest 的比较范围是所有满足整除条件的自然数素数 q。",
+      "scope_and_credit": "A(n) 的作者和定义见 Erdős 原刊第 200 页首段。素数资格、减一、整除关系和最大性全部保留。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "指数 ε = 0 被 0 < ε 排除，p 恰等于 n^ε 时不触发。n = N 落在结论约束内，有限例外可由提高 N 吸收。",
+      "clause": "en-asymptotic-implication",
+      "conclusion": "证明此 Prop 给出肯定答案。证明其否定则给出一个固定 ε > 0，使任意正整数界以上都存在满足大小条件而 h(n) ≠ A(n) 的 n。",
+      "definitions": "用 Real.rpow 对实数化后的 n 取实指数幂，用自然数等式 h n = p 表示阈值等于已指定的最大素数。",
+      "dependencies": "Formal Conjectures 固定声明把充分大写成自然数上的 atTop 最终性。其等价于存在尾界 N，要求 N 至少为 1 只需抬高原尾界。",
+      "hypotheses": "只有 n ≥ N、p 为候选最大元以及严格不等式 n^ε < p 同时成立时要求结论。1 ≤ N 明确保证指数为正整数。",
+      "nonvacuity": "对任意素数 p 取 n = p−1，原刊 Lemma 与费马小定理给出 h(n) = A(n) = p。对 0 < ε ≤ 1 这些 n 无界且满足大小条件。",
+      "quantifiers": "先任取一个正实数 ε，再选可依 ε 变化的自然数 N。界对全部 n ≥ N 生效，p 的最大性在每个 n 上单独解释。",
+      "scope_and_credit": "Erdős 第 200 页第三段首句提出等式判据。Zeng 声明的平方根界推出每个固定 ε > 1/2 的尾部结论，任意正 ε 的范围仍超出该界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n ≥ 2 时，2ⁿ−1 大于 1，所以 m = 2 自动不可行。固定上游使用 m > 2，在正整数尾部得出同一个阈值。",
+      "clause": "zh-threshold",
+      "conclusion": "自然数中的 sInf 在此非空集合上取到成员，给出的恰是中文定义的最小右端点。",
+      "definitions": "2 到 m 的闭区间经 a ↦ aⁿ−1 后取整体 gcd。聚合的结果为 1 精确对应中文所说整个数列的最大公约数。",
+      "dependencies": "固定 Mathlib 源码中的 Finset.gcd_eq_gcd_image 确认按索引聚合与上游按幂值取像后聚合语义一致。自然数最小元对应有限的扩展自然数端点。",
+      "hypotheses": "两个端点均计入，m 至少为 2 且被要求使 gcd 为 1。指数 n ≥ 1 和底数 a ≥ 2 也排除了减法截断。",
+      "nonvacuity": "原刊引理证明到 m = n+1 时 gcd 已经为 1。因而取下确界有实际可行端点，最小值至多为 n+1。",
+      "quantifiers": "中文假设先指定每个正整数 n，再对满足条件的 m 取最小值。Lean 定义由外层正整数尾部实例化。",
+      "scope_and_credit": "中文的整体最大公约数由第 199 页 Lemma 的共同素因子证明支持。第 200 页引入的 H 衡量可找到互素的一对，属于另问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 为奇数时，奇素数 q 的 q−1 为偶数，故 A(n) = 2。n = 0 时失去候选上界，主命题已排除此情形。",
+      "clause": "zh-greatest-prime",
+      "conclusion": "最大性和成员资格使 p 正好指代 A(n)，等式的右边因此与中文陈述一致。",
+      "definitions": "KaTeX 将 p-1\\mid n 渲染为减一后整除 n。Lean 的 q - 1 ∣ n 保留相同的左右方向，q.Prime 限定素数。",
+      "dependencies": "候选集合的有限性由素数的下界和正因子界推出。上游对同一集合取 sSup，得到此处的唯一天然最大元。",
+      "hypotheses": "对 n ≥ 1，q 为素数给出 q−1 ≥ 1，整除 n 进一步给出 q ≤ n+1。这些正性保证候选有限。",
+      "nonvacuity": "对全部正整数 n，2 是候选且候选有统一的逐 n 上界 n+1，所以最大性条件始终可以实例化。",
+      "quantifiers": "中文所说的最大素数按给定的 n 分别选择。Lean 在每个 n 下重新量化 p，并在 IsGreatest 内比较同一个候选集合。",
+      "scope_and_credit": "保留 Erdős 第 200 页第一段对 A(n) 的定义。其后提到的 A(n) 密度与 h(n) 密度分别是其他命题。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "独立复算在 n = 86、ε = 1/5 时得到 A = 3、h = 5。n = 4044、ε = 3/10 时得到 A = 13、h = 17。这些有限实例可被尾界越过。",
+      "clause": "zh-asymptotic-implication",
+      "conclusion": "目标的证明回答“是”。其否证需给出同一正指数下无界的反例集合，每个反例同时满足 p 大于幂次门槛且 h(n) 不等于 p。",
+      "definitions": "条件里的 A(n) 是逐 n 的唯一最大合格素数。Real.rpow 对自然数的实数嵌入取幂，等式在自然数中比较两个端点。",
+      "dependencies": "Mathlib 提供实数幂与自然数比较，原刊的有限域根数论证使 h(n) 有定义。上游的 atTop 声明用于量词对照。",
+      "hypotheses": "ε 大于零，N 至少为一。对 n ≥ N 且 p 实现最大值时，再要求 p 严格大于 n 的 ε 次幂。",
+      "nonvacuity": "每个 0 < ε ≤ 1 都有无界的触发点 n = p−1。ε > 1 时 p ≤ n+1，而 n^ε 最终大于 n+1，该范围可以合法地没有触发点。",
+      "quantifiers": "中文的“对每个”和“对所有充分大的”分别约束实数 ε 与由 ε 决定的整数尾部。N 位于全称 n 之前。",
+      "scope_and_credit": "Zeng 的第二项充分条件还要求 p > 2 且互素有序对计数超过 n。引文支持部分结果的归功，Erdős 的提问覆盖一般的正指数。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "438c2694ca3366baa49b45987f07df700d44629d30570642d43a4ef240ae89d5",
+  "repository": "lean4human/L4H-20261214-021957-2586-ErdosCoprimalityThresholdEqualsLargeShiftedPrime",
+  "reviewer_operation": "site-review-XgVnyNBA_KC477vC6FFZSae6nIBuDOWrrznNpnGQJzo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原刊扫描件 PDF 第 3、4 页对应印刷页 199、200。两处定义、印刷页 200 第三段首句及固定 Formal Conjectures 第 65–71 行共同支持这条精确的渐近判据。原刊未显式展开量词，此处采用固定声明的每个 ε > 0 后取最终尾部的读法，也符合第 770 题讨论 post-609 和 post-663。h 的端点存在性由原刊 Lemma 给出，A 的候选包含 2 且上界为 n+1，因而两种数学对象在目标范围内均有定义。独立整数复算的有限反例说明尾界有实际作用。管理引文首条登记原作者、年份和精确页段，第二条以固定目录日期登记 open-as-of，第三条引 Zeng 2026-07-24 的第 133 条部分声明。对固定 ε > 1/2，n^(ε−1/2) 最终至少为 2，故严格门槛蕴含 Zeng 的 A(n) > 2√n。互素有序对计数条件额外要求 p > 2 且计数超过 n。原刊 Lemma、上游带 sorry 的声明以及该论坛结果均未解决任意 ε > 0 的完整目标，所以当前引文角色和开放问题分类合适。肯定答案对应原 Prop 的证明，否证须在固定正 ε 下构造无界的失等指数。https://www.erdosproblems.com/forum/thread/770/proof-claims#proof-claim-133",
+  "source_digest": "2cc4d0e56ab0e8678224b72be139dafdee8d8969c00cd62847a6f7df9b8e95a8",
+  "target_id": "proposition"
+}
