@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-021957-2586-ErdosCoprimalityThresholdEqualsLargeShiftedPrime",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "a3bf47122d8b17a23c1b8ddd834e8097de185d8285ff634003f467cb43037f44",
+      "source": {
+        "revision": "0515c26e609f8ba19028868715a0f2586f04c2eb",
+        "path": "README.md",
+        "sha256": "1238da75b062ca2c21edcddb0442da457bb22165344356fbfa743224efedaa8a",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Section II, printed page 200, first sentence of the paragraph beginning “It is possible”.",
+        "prior_credit": "Paul Erdős proposed the large-prime criterion. Jeffrey Zeng reported a sufficient square-root bound and a coprime-pair counting criterion.\n埃尔德什提出最大素数足够大时的判据。Jeffrey Zeng 报告了基于平方根界及互素整数对计数的充分条件。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For every real $\\varepsilon>0$, is it true that for all sufficiently large positive integers $n$, the condition $A(n)>n^\\varepsilon$ implies $h(n)=A(n)$?",
+          "title": "Erdős’s question on equality of the collective coprimality threshold with the largest prime whose predecessor divides the exponent",
+          "value": "This identifies when divisibility by one less than a prime determines the exact endpoint for collective coprimality."
+        },
+        "zh": {
+          "statement": "对每个实数 $\\varepsilon>0$，是否对所有充分大的正整数 $n$，只要 $A(n)>n^\\varepsilon$，就有 $h(n)=A(n)$？",
+          "title": "埃尔德什关于整体互素阈值何时等于满足整除条件的最大素数的问题",
+          "value": "这项问题询问素数减一整除指数的条件何时能确定整体互素的最小右端点。"
+        }
+      }
+    }
+  }
 }
