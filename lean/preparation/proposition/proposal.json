@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $h(n)$ be the least integer $m\\ge 2$ such that $\\gcd(2^n-1,3^n-1,\\ldots,m^n-1)=1$. The greatest common divisor is taken over the whole list.",
+      "id": "en-threshold",
+      "lean_fragment": "sInf {m : ℕ | 2 ≤ m ∧ (Finset.Icc 2 m).gcd (fun a : ℕ => a ^ n - 1) = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(n)$ be the greatest prime $p$ for which $p-1$ divides $n$.",
+      "id": "en-greatest-prime",
+      "lean_fragment": "IsGreatest {q : ℕ | q.Prime ∧ q - 1 ∣ n} p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\varepsilon>0$, is it true that for all sufficiently large positive integers $n$, the condition $A(n)>n^\\varepsilon$ implies $h(n)=A(n)$?",
+      "id": "en-asymptotic-implication",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧\n  ∀ n : ℕ, N ≤ n → ∀ p : ℕ,\n    IsGreatest {q : ℕ | q.Prime ∧ q - 1 ∣ n} p →\n    Real.rpow (n : ℝ) ε < (p : ℝ) → h n = p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $n$，令 $h(n)$ 为满足 $\\gcd(2^n-1,3^n-1,\\ldots,m^n-1)=1$ 的最小整数 $m\\ge 2$。这里取整个数列的最大公约数。",
+      "id": "zh-threshold",
+      "lean_fragment": "sInf {m : ℕ | 2 ≤ m ∧ (Finset.Icc 2 m).gcd (fun a : ℕ => a ^ n - 1) = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $A(n)$ 为满足 $p-1\\mid n$ 的最大素数 $p$。",
+      "id": "zh-greatest-prime",
+      "lean_fragment": "IsGreatest {q : ℕ | q.Prime ∧ q - 1 ∣ n} p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个实数 $\\varepsilon>0$，是否对所有充分大的正整数 $n$，只要 $A(n)>n^\\varepsilon$，就有 $h(n)=A(n)$？",
+      "id": "zh-asymptotic-implication",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧\n  ∀ n : ℕ, N ≤ n → ∀ p : ℕ,\n    IsGreatest {q : ℕ | q.Prime ∧ q - 1 ∣ n} p →\n    Real.rpow (n : ℝ) ε < (p : ℝ) → h n = p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6c0e158d43de422aa959b2eb47ee972259d37256",
+  "reading": {
+    "en": {
+      "contribution": "An affirmative answer would give eventual equality for every fixed positive real power. A negative answer would exhibit arbitrarily large counterexamples for one fixed positive power.",
+      "credit": "Paul Erdős posed the question in 1974. Thomas F. Bloom catalogued it as part of Erdős Problem 770. Jeffrey Zeng reported a square root bound and a sufficient condition based on counting coprime ordered pairs.",
+      "motivation": "A prime whose predecessor divides the exponent obstructs collective coprimality at every earlier endpoint. Erdős asked whether the largest such prime gives the exact endpoint once it exceeds a fixed positive power of the exponent.",
+      "statement": "For every real $\\varepsilon>0$, is it true that for all sufficiently large positive integers $n$, the condition $A(n)>n^\\varepsilon$ implies $h(n)=A(n)$?",
+      "title": "Erdős’s question on equality of the collective coprimality threshold with the largest prime whose predecessor divides the exponent"
+    },
+    "zh": {
+      "contribution": "肯定答案要对每个固定的正实数指数给出最终成立的等式。否定答案要在同一个固定正指数下给出任意大的反例。",
+      "credit": "保罗·埃尔德什于一九七四年提出此问。托马斯·布卢姆将它编入埃尔德什问题第七百七十题。Jeffrey Zeng 报告了平方根界以及基于互素有序对计数的充分条件。",
+      "motivation": "若一个素数减一整除指数，则以更小的数为右端点时，整列幂减一仍有这个共同素因子。埃尔德什问，最大的此类素数超过指数的任意固定正次幂时，是否最终就是整体互素的最小右端点。",
+      "statement": "对每个实数 $\\varepsilon>0$，是否对所有充分大的正整数 $n$，只要 $A(n)>n^\\varepsilon$，就有 $h(n)=A(n)$？",
+      "title": "埃尔德什关于整体互素阈值何时等于满足整除条件的最大素数的问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-021957-2586-ErdosCoprimalityThresholdEqualsLargeShiftedPrime",
+  "review_scope": {
+    "boundary_cases": "自然数下确界的空集约定不会进入正整数域。n = 1 时本题 h(1) = 2，固定上游要求 m > 2，得 h(1) = 3，但可以把尾界取到至少 2。原刊第 200 页印出的 h(n) ≥ qₖ₊₁ 和 h(15) = 5 有数值反例，n = 2 得 h = A = 3，n = 15 得 h = 3。冻结目标取原刊的定义和所问等式。",
+    "correspondence": {
+      "conclusion": "Lean 以 h n = p 表达肯定方向。取所登记闭合命题的否定，等价于存在一个固定的正 ε，使每个正整数界之后都有触发条件成立且等式失败的 n。",
+      "correspondence": "管理版本与冻结坐标均为 revision 3，固定 Git 文档副本的两份文本逐字相符，Target.lean 的 SHA-256 一致。管理记录与原稿两种语言的题名、题面、假设和来源逐字段对齐。指定 KaTeX 0.19.1 严格渲染全部 23 处公式，英文题面与假设分别为 4 和 8 处，中文分别为 4 和 7 处。MathML 中已核对严格大于、实指数、闭端点、整列 gcd 和整除符号。",
+      "definitions": "印刷页 199 末段及该页 Lemma 定义整体互素的 h(n)，印刷页 200 首段定义 A(n)。n 为正整数，h 取端点 m ≥ 2，A 取满足 p−1 整除 n 的最大素数。https://users.renyi.hu/~p_erdos/1974-27.pdf#page=3",
+      "hypotheses": "给定任意固定的正实数 ε，可按 ε 选择正整数界 N。对所有 n ≥ N，使用每个 n 的最大合格素数 p，且以 p > n^ε 为严格触发条件。",
+      "reviewer": "site-review-XgVnyNBA_KC477vC6FFZSae6nIBuDOWrrznNpnGQJzo",
+      "scope": "本条覆盖原刊的大素数判据，对应 Erdős Problems 第 770 题第三问。分类为数论、研究论文、开放问题，Erdős 问题为系列标签。原刊其余段落的密度、发散性与两种阈值比较各属独立问题。Bloom 的 open-as-of 日期与固定状态记录的 2025-08-31 相符。Zeng 声明以背景引文归功。https://www.erdosproblems.com/770",
+      "source_statement": "保罗·埃尔德什在 Mathematica Balkanica 4.32（1974），197–202 页，第二节印刷页 200 第三段首句写道 “It is possible that if A(n) is large (say > n^ε) then A(n) = h(n).” 扫描件 PDF 第 4 页。原刊的 say 给出幂次门槛，量词的显式读法依固定 Formal Conjectures 声明及第 770 题讨论。https://users.renyi.hu/~p_erdos/1974-27.pdf#page=4 https://www.erdosproblems.com/forum/thread/770#post-609"
+    },
+    "dependencies": "冻结文件直接导入 Mathlib。固定上游 Erdos770.erdos_770.parts.iii 第 65–71 行为相同方向的待证陈述，体为 sorry。该文件标注 Apache-2.0。Zeng 第 133 条的公开存档提供提纲和归功，未提供用于证明交付的固定 Lean 声明、适用许可证或正式回执。本次审核对应冻结目标的来源及语义。本站准入和后续证明验收各以题仓对相应固定提交的正式检查及同一次运行尝试的产物为依据。https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/770.lean#L65-L71",
+    "domains": "n、界 N、端点 m 和素数 p 均为自然数，N ≥ 1 使观测的 n 为正，ε 为正实数。实数幂与阈值比较在实数中，最终 h 与 p 的等式在自然数中。",
+    "nonvacuity": "端点 n+1 可行且素数 2 总是 A 的候选，所有候选均不超过 n+1。费马小定理给出 h(n) ≥ A(n)。沿无穷多个素数 p 的 n = p−1，可同时满足任一固定 0 < ε ≤ 1 的严格门槛及所问等式。",
+    "preparer": "site-publication-6c0e158d43de422aa959b2eb47ee972259d37256",
+    "reviewer": "site-review-XgVnyNBA_KC477vC6FFZSae6nIBuDOWrrznNpnGQJzo",
+    "source_sha256": "2cc4d0e56ab0e8678224b72be139dafdee8d8969c00cd62847a6f7df9b8e95a8",
+    "target_digest": "a3bf47122d8b17a23c1b8ddd834e8097de185d8285ff634003f467cb43037f44"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Section II, printed page 200, first sentence of the paragraph beginning “It is possible”.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the large-prime criterion. Jeffrey Zeng reported a sufficient square-root bound and a coprime-pair counting criterion.\n埃尔德什提出最大素数足够大时的判据。Jeffrey Zeng 报告了基于平方根界及互素整数对计数的充分条件。",
+    "revision": "6c0e158d43de422aa959b2eb47ee972259d37256",
+    "sha256": "2cc4d0e56ab0e8678224b72be139dafdee8d8969c00cd62847a6f7df9b8e95a8"
+  },
+  "source_digest": "2cc4d0e56ab0e8678224b72be139dafdee8d8969c00cd62847a6f7df9b8e95a8",
+  "sources": {
+    "README.md": {
+      "sha256": "2cc4d0e56ab0e8678224b72be139dafdee8d8969c00cd62847a6f7df9b8e95a8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet h (n : ℕ) : ℕ :=\n  sInf {m : ℕ | 2 ≤ m ∧ (Finset.Icc 2 m).gcd (fun a : ℕ => a ^ n - 1) = 1}\n∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧\n  ∀ n : ℕ, N ≤ n → ∀ p : ℕ,\n    IsGreatest {q : ℕ | q.Prime ∧ q - 1 ∣ n} p →\n    Real.rpow (n : ℝ) ε < (p : ℝ) → h n = p\n)\n",
+    "state": "preparing",
+    "target_digest": "a3bf47122d8b17a23c1b8ddd834e8097de185d8285ff634003f467cb43037f44"
+  },
+  "target_id": "proposition"
+}
